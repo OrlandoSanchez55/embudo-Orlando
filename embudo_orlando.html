@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Embudo Completo — Orlando Sánchez · Traffick Black</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #04010C;
+    color: #E2D9F3;
+    font-family: 'Inter', sans-serif;
+    padding: 40px 24px 60px;
+  }
+
+  /* ─── HEADER ─── */
+  .header { text-align: center; margin-bottom: 70px; }
+  .header h1 {
+    font-size: 2.4rem; font-weight: 900;
+    background: linear-gradient(135deg, #A78BFA, #22D3EE);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text; margin-bottom: 8px;
+  }
+  .header p { color: #4B5563; font-size: 0.85rem; letter-spacing: 3px; text-transform: uppercase; }
+
+  /* ─── SECTION LABEL ─── */
+  .sec-label {
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; color: #8B5CF6;
+    display: flex; align-items: center; gap: 12px;
+    max-width: 960px; margin: 0 auto 28px;
+  }
+  .sec-label::after { content:''; flex:1; height:1px; background:linear-gradient(to right,#8B5CF6,transparent); }
+
+  .sep { max-width:960px; margin:60px auto; height:1px; background:linear-gradient(to right,transparent,rgba(139,92,246,0.35),transparent); }
+
+  /* ══════════════════════════════════════
+     SECCIÓN 1 — ESCALERA DE VALOR (visual)
+  ══════════════════════════════════════ */
+  .ladder-wrap { max-width: 960px; margin: 0 auto 0; }
+
+  .ladder {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+  }
+
+  .ladder-step {
+    display: flex;
+    align-items: stretch;
+    position: relative;
+    margin-bottom: 4px;
+  }
+
+  /* Escalón visual — el "peldaño" crece de izquierda a derecha según nivel */
+  .step-indent { flex-shrink: 0; }
+
+  .step-body {
+    flex: 1;
+    padding: 16px 20px;
+    border-radius: 10px;
+    border: 1px solid rgba(139,92,246,0.2);
+    background: rgba(13,3,30,0.7);
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .step-body:hover { border-color: rgba(139,92,246,0.5); }
+
+  /* barra lateral de color por nivel */
+  .step-body::before {
+    content:''; position:absolute; left:0; top:0; bottom:0; width:4px;
+  }
+  .s0 .step-body::before { background: #374151; }
+  .s1 .step-body::before { background: linear-gradient(#6D28D9,#8B5CF6); }
+  .s2 .step-body::before { background: linear-gradient(#8B5CF6,#A78BFA); }
+  .s3 .step-body::before { background: linear-gradient(#A78BFA,#22D3EE); box-shadow: 0 0 12px #22D3EE44; }
+  .s4 .step-body::before { background: linear-gradient(#22D3EE,#67E8F9); box-shadow: 0 0 16px #22D3EE55; }
+  .s5 .step-body::before { background: #22D3EE; box-shadow: 0 0 20px #22D3EE66; }
+  .s6 .step-body::before { background: linear-gradient(#22D3EE,#ffffff); box-shadow: 0 0 24px #22D3EE77; }
+
+  /* glow fondo en steps altos */
+  .s4 .step-body, .s5 .step-body, .s6 .step-body {
+    box-shadow: inset 0 0 40px rgba(34,211,238,0.04);
+  }
+
+  .step-icon {
+    font-size: 1.6rem;
+    flex-shrink: 0;
+    width: 40px;
+    text-align: center;
+  }
+
+  .step-price {
+    font-size: 1.05rem; font-weight: 900;
+    min-width: 100px;
+    white-space: nowrap;
+  }
+  .s0 .step-price { color: #6B7280; }
+  .s1 .step-price { color: #A78BFA; }
+  .s2 .step-price { color: #A78BFA; }
+  .s3 .step-price { color: #C4B5FD; }
+  .s4 .step-price { color: #22D3EE; }
+  .s5 .step-price { color: #22D3EE; }
+  .s6 .step-price { color: #67E8F9; }
+
+  .step-vline { width:1px; height:36px; background:rgba(139,92,246,0.3); flex-shrink:0; }
+
+  .step-info { flex: 1; }
+  .step-name { font-size: 0.95rem; font-weight: 700; color: #fff; margin-bottom: 3px; }
+  .step-desc { font-size: 0.76rem; color: #9CA3AF; line-height: 1.4; }
+
+  .step-badge {
+    font-size: 0.6rem; font-weight: 700; letter-spacing: 1px;
+    padding: 4px 10px; border-radius: 100px; white-space: nowrap; flex-shrink: 0;
+  }
+  .b-active { background:rgba(34,211,238,0.12); color:#22D3EE; border:1px solid rgba(34,211,238,0.3); }
+  .b-build  { background:rgba(139,92,246,0.15); color:#A78BFA; border:1px solid rgba(139,92,246,0.3); }
+  .b-vision { background:rgba(107,114,128,0.12); color:#6B7280; border:1px solid rgba(107,114,128,0.25); }
+
+  /* flecha entre peldaños */
+  .ladder-arrow {
+    text-align: center; color: #8B5CF6; font-size: 1rem;
+    margin: -1px 0; padding-left: 12px;
+    opacity: 0.6;
+  }
+
+  /* ══════════════════════════════════════
+     SECCIÓN 2 — EMBUDO VISUAL (triángulo)
+  ══════════════════════════════════════ */
+  .funnel-wrap { max-width: 960px; margin: 0 auto; }
+
+  .funnel-visual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .funnel-layer {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+  }
+
+  .funnel-bar {
+    height: 52px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+    transition: all 0.2s;
+  }
+
+  /* Cada capa más angosta que la anterior */
+  .fl-0 { width: 100%; background: linear-gradient(135deg, rgba(109,40,217,0.35), rgba(139,92,246,0.2)); border: 1px solid rgba(139,92,246,0.4); }
+  .fl-1 { width: 88%;  background: linear-gradient(135deg, rgba(109,40,217,0.3), rgba(139,92,246,0.18)); border: 1px solid rgba(139,92,246,0.35); }
+  .fl-2 { width: 76%;  background: linear-gradient(135deg, rgba(109,40,217,0.25), rgba(139,92,246,0.15)); border: 1px solid rgba(139,92,246,0.3); }
+  .fl-3 { width: 64%;  background: linear-gradient(135deg, rgba(109,40,217,0.22), rgba(34,211,238,0.12)); border: 1px solid rgba(34,211,238,0.25); }
+  .fl-4 { width: 52%;  background: linear-gradient(135deg, rgba(34,211,238,0.18), rgba(34,211,238,0.1)); border: 1px solid rgba(34,211,238,0.35); }
+  .fl-5 { width: 40%;  background: linear-gradient(135deg, rgba(34,211,238,0.22), rgba(34,211,238,0.12)); border: 1px solid rgba(34,211,238,0.45); box-shadow: 0 0 20px rgba(34,211,238,0.12); }
+  .fl-6 { width: 28%;  background: linear-gradient(135deg, rgba(34,211,238,0.3), rgba(34,211,238,0.18)); border: 1px solid rgba(34,211,238,0.55); box-shadow: 0 0 24px rgba(34,211,238,0.18); }
+
+  .fl-label { font-size: 0.8rem; font-weight: 700; color: #fff; white-space: nowrap; }
+  .fl-sub   { font-size: 0.68rem; color: rgba(255,255,255,0.55); white-space: nowrap; }
+  .fl-price { font-size: 0.85rem; font-weight: 900; white-space: nowrap; }
+  .fl-0 .fl-price, .fl-1 .fl-price, .fl-2 .fl-price { color: #A78BFA; }
+  .fl-3 .fl-price, .fl-4 .fl-price { color: #C4B5FD; }
+  .fl-5 .fl-price, .fl-6 .fl-price { color: #22D3EE; }
+
+  .funnel-side-note {
+    flex: 1;
+    font-size: 0.72rem;
+    color: #6B7280;
+    line-height: 1.5;
+  }
+  .funnel-side-note strong { color: #9CA3AF; font-weight: 600; }
+
+  .funnel-arrow-down {
+    text-align: center; color: #8B5CF6; font-size: 1.1rem; width: 100%;
+    opacity: 0.5;
+  }
+
+  /* RUTAS lado a lado */
+  .rutas-grid {
+    max-width: 960px; margin: 40px auto 0;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  }
+
+  .ruta-card {
+    padding: 20px; border-radius: 12px;
+    border: 1px solid rgba(139,92,246,0.2);
+    background: rgba(13,3,30,0.7);
+  }
+  .ruta-title {
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; margin-bottom: 14px;
+  }
+  .rt-main { color: #22D3EE; }
+  .rt-down { color: #A78BFA; }
+
+  .ruta-step {
+    display: flex; align-items: flex-start; gap: 8px;
+    font-size: 0.8rem; color: #D1D5DB;
+    padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .ruta-step:last-child { border-bottom: none; }
+  .rs-arrow { color: #8B5CF6; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+  .ptag {
+    display: inline-block;
+    background: rgba(34,211,238,0.12); color: #22D3EE;
+    border: 1px solid rgba(34,211,238,0.25);
+    border-radius: 5px; padding: 1px 7px;
+    font-size: 0.72rem; font-weight: 700; margin-left: 4px;
+  }
+
+  /* CRM bar */
+  .crm-bar {
+    max-width: 960px; margin: 16px auto 0;
+    padding: 16px 20px; border-radius: 10px;
+    border: 1px solid rgba(139,92,246,0.2);
+    background: rgba(13,3,30,0.5);
+  }
+  .crm-title { font-size: 0.62rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #8B5CF6; margin-bottom: 10px; }
+  .crm-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .crm-tag {
+    font-size: 0.72rem; color: #9CA3AF;
+    background: rgba(255,255,255,0.04);
+    padding: 4px 10px; border-radius: 6px;
+  }
+
+  /* ══════════════════════════════════════
+     SECCIÓN 3 — TRÁFICO
+  ══════════════════════════════════════ */
+  .trafico-wrap {
+    max-width: 960px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  }
+  .trafico-card {
+    padding: 20px; border-radius: 12px;
+    border: 1px solid rgba(139,92,246,0.2);
+    background: rgba(13,3,30,0.7);
+  }
+  .tc-title { font-size: 0.65rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #8B5CF6; margin-bottom: 14px; }
+  .tc-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 0.82rem; }
+  .tc-pais { color: #D1D5DB; }
+  .tc-costo { color: #22D3EE; font-weight: 700; }
+  .tc-note { margin-top: 10px; font-size: 0.7rem; color: #4B5563; }
+
+  .org-row { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .org-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .org-info { font-size: 0.8rem; color: #D1D5DB; }
+  .org-info span { font-weight: 700; }
+  .org-role { font-size: 0.7rem; color: #6B7280; }
+
+  /* ══════════════════════════════════════
+     SECCIÓN 4 — CLAUDE COWORK
+  ══════════════════════════════════════ */
+  .cowork-wrap { max-width: 960px; margin: 0 auto; }
+  .cowork-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+
+  .cowork-card {
+    padding: 24px 20px; border-radius: 14px;
+    border: 1px solid rgba(139,92,246,0.25);
+    background: rgba(13,3,30,0.7);
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .cowork-card::before {
+    content: ''; position: absolute; top: -40px; left: 50%;
+    transform: translateX(-50%);
+    width: 120px; height: 120px; border-radius: 50%;
+    opacity: 0.08;
+  }
+  .cc-frio::before { background: #6B7280; }
+  .cc-tibio::before { background: #8B5CF6; }
+  .cc-caliente::before { background: #22D3EE; }
+
+  .cc-badge {
+    display: inline-block; font-size: 0.6rem; font-weight: 700;
+    letter-spacing: 2px; padding: 5px 12px; border-radius: 100px; margin-bottom: 14px;
+  }
+  .ccb-frio { background: rgba(107,114,128,0.2); color: #9CA3AF; border: 1px solid rgba(107,114,128,0.3); }
+  .ccb-tibio { background: rgba(139,92,246,0.2); color: #A78BFA; border: 1px solid rgba(139,92,246,0.35); }
+  .ccb-caliente { background: rgba(34,211,238,0.15); color: #22D3EE; border: 1px solid rgba(34,211,238,0.3); }
+
+  .cc-name { font-size: 1.3rem; font-weight: 900; color: #fff; margin-bottom: 4px; }
+  .cc-role { font-size: 0.75rem; color: #8B5CF6; font-weight: 600; margin-bottom: 14px; }
+  .cc-list { list-style: none; text-align: left; }
+  .cc-list li {
+    font-size: 0.77rem; color: #9CA3AF;
+    padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .cc-list li::before { content:'›'; color:#8B5CF6; font-weight:700; flex-shrink:0; }
+  .cc-cta { margin-top: 12px; font-size: 0.72rem; font-weight: 700; color: #22D3EE; }
+
+  /* ══════════════════════════════════════
+     TRACKING FOOTER
+  ══════════════════════════════════════ */
+  .tracking {
+    max-width: 960px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: center;
+    gap: 28px; flex-wrap: wrap;
+    padding: 16px 24px; border-radius: 12px;
+    border: 1px solid rgba(139,92,246,0.18);
+    background: rgba(139,92,246,0.03);
+  }
+  .tracking-label { font-size: 0.62rem; font-weight: 700; letter-spacing: 2px; color: #4B5563; text-transform: uppercase; }
+  .t-item { font-size: 0.78rem; font-weight: 600; color: #A78BFA; display: flex; align-items: center; gap: 7px; }
+  .t-dot { width: 6px; height: 6px; border-radius: 50%; background: #22D3EE; box-shadow: 0 0 6px #22D3EE; }
+
+  .page-footer { text-align: center; margin-top: 40px; font-size: 0.68rem; color: #1F2937; letter-spacing: 2px; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <h1>ECOSISTEMA ORLANDO SÁNCHEZ</h1>
+  <p>Traffick Black · Mapa Completo del Embudo · 2026</p>
+</div>
+
+<!-- ══════════ ESCALERA DE VALOR ══════════ -->
+<div class="sec-label">Escalera de Valor</div>
+<div class="ladder-wrap">
+  <div class="ladder">
+
+    <!-- Nivel 0 -->
+    <div class="ladder-step s0">
+      <div class="step-body" style="margin-left:0%">
+        <div class="step-icon">🎙️</div>
+        <div class="step-price">GRATIS</div>
+        <div class="step-vline"></div>
+        <div class="step-info">
+          <div class="step-name">Webinar Traffick Black IA</div>
+          <div class="step-desc">Cada 15 días · Puerta de entrada al ecosistema · Reclutamiento vía Centralize</div>
+        </div>
+        <span class="step-badge b-active">ACTIVO</span>
+      </div>
+    </div>
+
+    <div class="ladder-arrow">▼</div>
+
+    <!-- Nivel 1 -->
+    <div class="ladder-step s1">
+      <div class="step-body" style="margin-left:2%">
+        <div class="step-icon">⚡</div>
+        <div class="step-price">$49 USD</div>
+        <div class="step-vline"></div>
+        <div class="step-info">
+          <div class="step-name">IGNICIÓN IA / Sistema IA Espiritual</div>
+          <div class="step-desc">4 horas grabadas · 8 agentes de IA (mismo kit que AGENTIX) · Canva conectado · Acceso vitalicio · Evergreen</div>
+        </div>
+        <span class="step-badge b-active">ACTIVO</span>
+      </div>
+    </div>
+
+    <div class="ladder-arrow">▼</div>
+
+    <!-- Nivel 2 -->
+    <div class="ladder-step s2">
+      <div class="step-body" style="margin-left:4%">
+        <div class="step-icon">🤖</div>
+        <div class="step-price">$97 USD</div>
+        <div class="step-vline"></div>
+        <div class="step-info">
+          <div class="step-name">AGENTIX</div>
+          <div class="step-desc">8 agentes en Claude.ai · Entrega vía PDF en Hotmart · Comisión afiliados 50%</div>
+        </div>
+        <span class="step-badge b-active">ACTIVO</span>
+      </div>
+    </div>
+
+    <div class="ladder-arrow">▼</div>
+
+    <!-- Nivel 3 -->
+    <div class="ladder-step s3">
+      <div class="step-body" style="margin-left:6%">
+        <div class="step-icon">🚀</div>
+        <div class="step-price">$497 USD</div>
+        <div class="step-vline"></div>
+        <div class="step-info">
+          <div class="step-name">Traffick Black IA 7.0</div>
+          <div class="step-desc">Curso completo + comunidad · Incluye AGENTIX 1 mes gratis · Producto principal del ecosistema</div>
+        </div>
+        <span class="step-badge b-active">ACTIVO</span>
+      </div>
+    </div>
+
+    <div class="ladder-arrow">▼</div>
+
+    <!-- Nivel 4 -->
+    <div class="ladder-step s4">
+      <div class="step-body" style="margin-left:8%">
+        <div class="step-icon">👑</div>
+        <div class="step-price">$1,500+ USD</div>
+        <div class="step-vline"></div>
+        <div class="step-info">
+          <div class="step-name">Consultoría · Servicio Personalizado</div>
+          <div class="step-desc">Manejar la empresa del cliente · Instalar su agencia de marketing con IA completa</div>
+        </div>
+        <span class="step-badge b-build">EN CONSTRUCCIÓN</span>
+      </div>
+    </div>
+
+    <div class="ladder-arrow">▼</div>
+
+    <!-- Nivel 5 — último -->
+    <div class="ladder-step s6">
+      <div class="step-body" style="margin-left:10%">
+        <div class="step-icon">📱</div>
+        <div class="step-price">$X / mes</div>
+        <div class="step-vline"></div>
+        <div class="step-info">
+          <div class="step-name">AGENTIX SaaS</div>
+          <div class="step-desc">Visión futura · App web + móvil · Suscripción recurrente mensual</div>
+        </div>
+        <span class="step-badge b-vision">VISIÓN</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<!-- ══════════ EMBUDO VISUAL ══════════ -->
+<div class="sec-label">Flujo del Embudo — Cómo Sube el Cliente</div>
+<div class="funnel-wrap">
+  <div class="funnel-visual">
+
+    <div class="funnel-layer">
+      <div class="funnel-bar fl-0">
+        <div><div class="fl-label">TRÁFICO</div><div class="fl-sub">Meta Ads · Col · Méx · Ecu &nbsp;+&nbsp; Orgánico: Kathe · Orlando · Valentina</div></div>
+        <div class="fl-price">∞ alcance</div>
+      </div>
+      <div class="funnel-side-note"></div>
+    </div>
+
+    <div class="funnel-arrow-down">▼</div>
+
+    <div class="funnel-layer">
+      <div class="funnel-bar fl-1">
+        <div><div class="fl-label">LANDING WEBINAR</div><div class="fl-sub">Centralize · GTM + GA4 + Pixel + Clarity</div></div>
+        <div class="fl-price">Lead GRATIS</div>
+      </div>
+      <div class="funnel-side-note"><strong>CRM:</strong> confirmación + recordatorio 48h + 2h</div>
+    </div>
+
+    <div class="funnel-arrow-down">▼</div>
+
+    <div class="funnel-layer">
+      <div class="funnel-bar fl-2">
+        <div><div class="fl-label">WEBINAR EN VIVO</div><div class="fl-sub">Cada 15 días · Jueves 7PM</div></div>
+        <div class="fl-price">Asistentes</div>
+      </div>
+      <div class="funnel-side-note"><strong>CRM:</strong> replay post-webinar + secuencia objeciones</div>
+    </div>
+
+    <div class="funnel-arrow-down">▼</div>
+
+    <div class="funnel-layer">
+      <div class="funnel-bar fl-3">
+        <div><div class="fl-label">OFERTA PRINCIPAL</div><div class="fl-sub">Traffick Black IA 7.0 · Incluye AGENTIX 1 mes</div></div>
+        <div class="fl-price">$497 USD</div>
+      </div>
+      <div class="funnel-side-note"><strong>No compra →</strong> día 3, downsell $49</div>
+    </div>
+
+    <div class="funnel-arrow-down">▼</div>
+
+    <div class="funnel-layer">
+      <div class="funnel-bar fl-4">
+        <div><div class="fl-label">DOWNSELL</div><div class="fl-sub">IGNICIÓN IA / Sistema IA Espiritual · 8 agentes incluidos</div></div>
+        <div class="fl-price">$49 USD</div>
+      </div>
+      <div class="funnel-side-note"><strong>Dentro del training →</strong> upsell $497</div>
+    </div>
+
+    <div class="funnel-arrow-down">▼</div>
+
+    <div class="funnel-layer">
+      <div class="funnel-bar fl-5">
+        <div><div class="fl-label">UPSELL 1</div><div class="fl-sub">AGENTIX mensual · Desde compradores $497</div></div>
+        <div class="fl-price">$97 USD/mes</div>
+      </div>
+      <div class="funnel-side-note"><strong>→</strong> Upsell Agencia Marketing IA</div>
+    </div>
+
+    <div class="funnel-arrow-down">▼</div>
+
+    <div class="funnel-layer">
+      <div class="funnel-bar fl-6">
+        <div><div class="fl-label">CONSULTORÍA — SERVICIO PERSONALIZADO</div><div class="fl-sub">Manejar empresa del cliente · Instalar agencia IA completa</div></div>
+        <div class="fl-price">$1,500+ USD</div>
+      </div>
+      <div class="funnel-side-note" style="color:#22D3EE; font-weight:600;">Ticket más alto del ecosistema</div>
+    </div>
+
+  </div>
+
+  <!-- Rutas -->
+  <div class="rutas-grid">
+    <div class="ruta-card">
+      <div class="ruta-title rt-main">Ruta A — Comprador directo $497</div>
+      <div class="ruta-step"><span class="rs-arrow">›</span>Webinar → oferta $497 <span class="ptag">$497</span></div>
+      <div class="ruta-step"><span class="rs-arrow">›</span>Acceso TB 7.0 + AGENTIX 1 mes gratis</div>
+      <div class="ruta-step"><span class="rs-arrow">›</span>Upsell AGENTIX mensual <span class="ptag">$97/mes</span></div>
+      <div class="ruta-step"><span class="rs-arrow">›</span>Upsell Consultoría · Servicio Personalizado <span class="ptag">$1,500+</span></div>
+    </div>
+    <div class="ruta-card">
+      <div class="ruta-title rt-down">Ruta B — Downsell $49</div>
+      <div class="ruta-step"><span class="rs-arrow">›</span>No compra en webinar → día 3 Email + WhatsApp</div>
+      <div class="ruta-step"><span class="rs-arrow">›</span>Oferta IGNICIÓN IA <span class="ptag">$49</span> · 8 agentes incluidos</div>
+      <div class="ruta-step"><span class="rs-arrow">›</span>Dentro del training → upsell <span class="ptag">$497</span></div>
+      <div class="ruta-step"><span class="rs-arrow">›</span>Post-compra → AGENTIX <span class="ptag">$97</span></div>
+    </div>
+  </div>
+
+  <div class="crm-bar">
+    <div class="crm-title">CRM Centralize — Automatizaciones Activas</div>
+    <div class="crm-tags">
+      <span class="crm-tag">✓ Confirmación registro</span>
+      <span class="crm-tag">✓ Recordatorio 48h</span>
+      <span class="crm-tag">✓ Recordatorio 2h</span>
+      <span class="crm-tag">✓ Replay post-webinar</span>
+      <span class="crm-tag">✓ Secuencia objeciones</span>
+      <span class="crm-tag">✓ Cierre con urgencia</span>
+      <span class="crm-tag">✓ Día 3 → downsell $49</span>
+    </div>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<!-- ══════════ TRÁFICO ══════════ -->
+<div class="sec-label">Fuentes de Tráfico</div>
+<div class="trafico-wrap">
+  <div class="trafico-card">
+    <div class="tc-title">Meta Ads — Costo por Lead</div>
+    <div class="tc-row"><span class="tc-pais">🇨🇴 Colombia</span><span class="tc-costo">$0.30 USD / lead</span></div>
+    <div class="tc-row"><span class="tc-pais">🇲🇽 México</span><span class="tc-costo">$0.55 USD / lead</span></div>
+    <div class="tc-row"><span class="tc-pais">🇪🇨 Ecuador</span><span class="tc-costo">$0.41 USD / lead</span></div>
+    <div class="tc-note">1 campaña · 2 ad sets · CBO · $20,000 COP/día (~$4.80 USD)</div>
+  </div>
+  <div class="trafico-card">
+    <div class="tc-title">Contenido Orgánico — 3 Niveles de Consciencia</div>
+    <div class="org-row"><div class="org-dot" style="background:#9CA3AF;box-shadow:0 0 6px #9CA3AF44"></div><div class="org-info"><div><span>Kathe</span> — Público Frío</div><div class="org-role">Atracción · Habla del dolor · No menciona producto</div></div></div>
+    <div class="org-row"><div class="org-dot" style="background:#A78BFA;box-shadow:0 0 6px #A78BFA55"></div><div class="org-info"><div><span>Orlando</span> — Público Tibio</div><div class="org-role">Confianza · Demos de IA · Testimonios reales</div></div></div>
+    <div class="org-row"><div class="org-dot" style="background:#22D3EE;box-shadow:0 0 6px #22D3EE55"></div><div class="org-info"><div><span>Valentina</span> — Público Caliente</div><div class="org-role">Cierre · Precio + garantía + urgencia · Link Hotmart</div></div></div>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<!-- ══════════ CLAUDE COWORK ══════════ -->
+<div class="sec-label">Sistema Claude Cowork + Canva</div>
+<div class="cowork-wrap">
+  <div class="cowork-grid">
+
+    <div class="cowork-card cc-frio">
+      <span class="cc-badge ccb-frio">PÚBLICO FRÍO</span>
+      <div class="cc-name">Kathe</div>
+      <div class="cc-role">Atracción · Habla del dolor</div>
+      <ul class="cc-list">
+        <li>Reels de gancho fuerte</li>
+        <li>Posts de pregunta</li>
+        <li>Carruseles "X errores"</li>
+        <li>Sin mencionar precio</li>
+      </ul>
+      <div class="cc-cta">Meta: seguir / guardar post</div>
+    </div>
+
+    <div class="cowork-card cc-tibio">
+      <span class="cc-badge ccb-tibio">PÚBLICO TIBIO</span>
+      <div class="cc-name">Orlando</div>
+      <div class="cc-role">Confianza · Demos y resultados</div>
+      <ul class="cc-list">
+        <li>Demos de IA en vivo</li>
+        <li>Testimonios de estudiantes</li>
+        <li>Carruseles paso a paso</li>
+        <li>Stories FAQ</li>
+      </ul>
+      <div class="cc-cta">Meta: visitar link en bio</div>
+    </div>
+
+    <div class="cowork-card cc-caliente">
+      <span class="cc-badge ccb-caliente">PÚBLICO CALIENTE</span>
+      <div class="cc-name">Valentina</div>
+      <div class="cc-role">Cierre · Precio y urgencia</div>
+      <ul class="cc-list">
+        <li>Posts de oferta directa</li>
+        <li>Reels de cierre</li>
+        <li>Stories con link Hotmart</li>
+        <li>Precio + garantía 7 días</li>
+      </ul>
+      <div class="cc-cta">Meta: compra en Hotmart $49</div>
+    </div>
+
+  </div>
+  <div style="text-align:center; margin-top:14px; font-size:0.7rem; color:#374151;">
+    Brand kit compartido · Fondo #04010C · Purple #8B5CF6 · Cyan #22D3EE · Neue Machina Bold + Montserrat
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<!-- TRACKING -->
+<div class="tracking">
+  <span class="tracking-label">Tracking instalado</span>
+  <span class="t-item"><span class="t-dot"></span>GA4 · G-TNNYKFHDL2</span>
+  <span class="t-item"><span class="t-dot"></span>GTM · GTM-W99FGKL</span>
+  <span class="t-item"><span class="t-dot"></span>Meta Pixel · 949895881746637</span>
+  <span class="t-item"><span class="t-dot"></span>Clarity · wutambvm9p</span>
+</div>
+
+<div class="page-footer">ORLANDO SÁNCHEZ · TRAFFICK BLACK · 2026</div>
+
+</body>
+</html>
